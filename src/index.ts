@@ -30,23 +30,20 @@ export default {
       return new Response("Only POST requests allowed", { status: 405 });
     }
 	try {
-	const TWILIO_PHONE: string = "TWILIO_PHONE_REMOVED";
-   	const TWILIO_SID: string = "TWILIO_SID_REMOVED";
-  	const TWILIO_AUTH_TOKEN: string = "TWILIO_AUTH_TOKEN_REMOVED";
 	const body = (await request.json()) as RequestBody;
     const { to, message } = body.args;
 
     const formData = new FormData();
     formData.append("To", to);
-    formData.append("From", TWILIO_PHONE);
+    formData.append("From", env.TWILIO_PHONE);
     formData.append("Body", message);
 		  const response = await fetch(
-      `https://api.twilio.com/2010-04-01/Accounts/${TWILIO_SID}/Messages.json`,
+      `https://api.twilio.com/2010-04-01/Accounts/${env.TWILIO_SID}/Messages.json`,
       {
         method: "POST",
         headers: {
           Authorization: `Basic ${btoa(
-            `${TWILIO_SID}:${TWILIO_AUTH_TOKEN}`
+            `${env.TWILIO_SID}:${env.TWILIO_AUTH_TOKEN}`
           )}`,
         },
         body: formData,
@@ -67,10 +64,6 @@ export default {
 } satisfies ExportedHandler<Env>;
 
 
-// curl 'https://api.twilio.com/2010-04-01/Accounts/TWILIO_SID_REMOVED/Messages.json' -X POST \
-// --data-urlencode 'To=+18777804236' \
-// --data-urlencode 'From=TWILIO_PHONE_REMOVED' \
-// --data-urlencode 'Body=testing' \
-// -u TWILIO_SID_REMOVED:TWILIO_AUTH_TOKEN_REMOVED
+
 
 
