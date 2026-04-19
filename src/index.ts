@@ -35,13 +35,16 @@ export default {
 
     const formData = new FormData();
     formData.append("To", to);
-    formData.append("From", env.TWILIO_PHONE);
+  // Ensure no secrets are hardcoded. Use environment variables only.
+  formData.append("From", env.TWILIO_PHONE);
     formData.append("Body", message);
 		  const response = await fetch(
-      `https://api.twilio.com/2010-04-01/Accounts/${env.TWILIO_SID}/Messages.json`,
+  // Use environment variable for Twilio SID
+  `https://api.twilio.com/2010-04-01/Accounts/${env.TWILIO_SID}/Messages.json`,
       {
         method: "POST",
         headers: {
+          // Use environment variables for Twilio SID and Auth Token
           Authorization: `Basic ${btoa(
             `${env.TWILIO_SID}:${env.TWILIO_AUTH_TOKEN}`
           )}`,
