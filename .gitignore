@@ -1,3 +1,5 @@
+# Prevent accidental commit of secret removal instructions
+secrets.txt
 # Logs
 
 logs
